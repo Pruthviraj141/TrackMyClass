@@ -1,15 +1,15 @@
-# 🎯 Deep Learning Face Recognition Attendance System
+# TrackMyClass
 
-An advanced, intelligent, real-time facial recognition attendance system built with state-of-the-art Deep Learning models. This system automatically detects faces, matches them against registered students with high precision, and effortlessly logs subject-wise and date-wise attendance.
+A face recognition attendance project that records classroom attendance by matching consented, registered students against camera frames. The application includes a React dashboard and a FastAPI backend for managing attendance, registrations and reports.
 
 ---
 
 ## ✨ Features
 
 - **🧠 Deep Learning Core**: Powered by **PyTorch**, utilizing **MTCNN** for robust face detection and **FaceNet (InceptionResnetV1)** for generating high-accuracy facial embeddings.
-- **⚡ Fast & Async Backend**: Built on **FastAPI** for blisteringly fast API responses and asynchronous processing. 
+- **⚡ Fast & Async Backend**: Built on **FastAPI** with asynchronous request handling. 
 - **🎥 Real-Time Monitoring**: Process camera feeds locally using **OpenCV** with a temporal stability tracker that prevents duplicate marks and false positives.
-- **📊 Interactive Admin Dashboard**: A sleek, glassmorphic UI for tracking active sessions, registering students, viewing attendance history, and filtering records by date and subject.
+- **📊 Interactive Admin Dashboard**: React UI for tracking active sessions, registering students, viewing attendance history, and filtering records by date and subject.
 - **🗄️ Dual Database Support**: Seamlessly switch between local **SQLite** for rapid testing or cloud-based **Firebase Firestore** for production deployments.
 - **📄 Extensible Exports**: Instantly download professional attendance reports in **Excel (.xlsx)** and **PDF** formats directly from the dashboard.
 - **🐳 Docker Ready**: Easily containerized for cloud deployment (Azure, AWS, GCP) using the provided `Dockerfile`.
@@ -24,8 +24,9 @@ An advanced, intelligent, real-time facial recognition attendance system built w
 | **AI Models**     | PyTorch, facenet-pytorch (MTCNN / InceptionResnetV1), OpenCV                    |
 | **Databases**     | Firebase Admin SDK (Firestore), SQLite3                                         |
 | **Data Export**   | Pandas, OpenPyXL (Excel), FPDF (PDF)                                            |
-| **Frontend UI**   | HTML5, CSS3, Vanilla JavaScript, Jinja2 Templates                               |
+| **Frontend UI**   | React, TypeScript, Vite, Tailwind CSS                               |
 | **Deployment**    | Docker                                                                          |
+| **Shared state**  | Redis                                                                            |
 
 ---
 
@@ -41,8 +42,8 @@ An advanced, intelligent, real-time facial recognition attendance system built w
 Clone the repository and install the dependencies within a virtual environment.
 
 ```bash
-git clone https://github.com/your-username/face-attendance-system.git
-cd face-attendance-system
+git clone https://github.com/Pruthviraj141/TrackMyClass.git
+cd TrackMyClass
 
 # Create and activate virtual environment
 python -m venv venv
@@ -61,7 +62,7 @@ Create a `.env` file in the root directory (use `.env.example` as a template).
 ```ini
 DATABASE_MODE=sqlite # Change to 'firebase' for cloud syncing
 ADMIN_USERNAME=admin
-ADMIN_PASSWORD=password
+ADMIN_PASSWORD=replace_with_a_unique_password
 SESSION_SECRET_KEY=generate_a_secure_random_string
 
 # Only required if using Firebase
@@ -74,7 +75,15 @@ Start the FastAPI server locally:
 ```bash
 uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
 ```
-Open your browser and navigate to `http://localhost:8000` to access the login page and admin dashboard.
+This starts the API on `http://localhost:8000`. In another terminal, start the current frontend:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the Vite URL (`http://localhost:5173`). The project also includes a Docker Compose configuration for React, FastAPI and Redis. The old frontend is retained under `legacy_frontend/`. See the [architecture notes](docs/ARCHITECTURE_CURRENT.md) and [biometric data lifecycle](docs/BIOMETRIC_DATA_LIFECYCLE.md). Use test data and consented participants; do not expose biometric or attendance records publicly.
 
 ---
 
